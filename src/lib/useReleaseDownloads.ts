@@ -5,22 +5,46 @@ import { OS_DOWNLOADS, OSDownloadInfo, OperatingSystem } from "./detectOS";
 
 const GITHUB_REPO = "axel-molina/DiscNativePro";
 const CACHE_KEY = "dnp_latest_version_v4";
+const FALLBACK_TAG = "v1.4.4";
+const APP_TAG = /^v\d+\.\d+/;
 
 interface GitHubRelease {
   tag_name: string;
+  published_at: string;
   draft: boolean;
+  prerelease: boolean;
 }
 
 /**
- * Los botones de descarga usan SIEMPRE las URLs estáticas de OS_DOWNLOADS
- * (releases/latest/download/...), que GitHub redirige al último release
- * publicado: ningún caché del navegador puede hacer bajar una versión vieja.
- * La API de GitHub solo resuelve el número de versión visible (badge, ticker)
- * con patrón stale-while-revalidate: se muestra el caché al instante y se
- * re-consulta en cada carga para que no quede clavado un tag viejo.
+ * Los botones apuntan al último release de la APP, no al último release del
+ * repo: GitHub elige "latest" por fecha de publicación y un release de modelos
+ * (models-v1) deja los assets de la app en 404. Las URLs base quedan fijadas a
+ * FALLBACK_TAG para el primer render, y la API reescribe el tag en cuanto
+ * responde (patrón stale-while-revalidate con sessionStorage).
  */
+function withTag(tag: string): Record<OperatingSystem, OSDownloadInfo> {
+  const swap = (url: string) => url.replace(`/download/${FALLBACK_TAG}/`, `/download/${tag}/`);
+  const result = {} as Record<OperatingSystem, OSDownloadInfo>;
+  for (const [os, info] of Object.entries(OS_DOWNLOADS) as [OperatingSystem, OSDownloadInfo][]) {
+    result[os] = {
+      ...info,
+      directUrl: swap(info.directUrl),
+      altDownload: info.altDownload ? { ...info.altDownload, url: swap(info.altDownload.url) } : undefined,
+    };
+  }
+  return result;
+}
+
 export function useReleaseDownloads() {
-  const [downloads] = useState<Record<OperatingSystem, OSDownloadInfo>>(OS_DOWNLOADS);
+  const [downloads, setDownloads] = useState<Record<OperatingSystem, OSDownloadInfo>>(() => {
+    if (typeof window === "undefined") return OS_DOWNLOADS;
+    try {
+      const cached = sessionStorage.getItem(CACHE_KEY) || "";
+      return APP_TAG.test(cached) ? withTag(cached) : OS_DOWNLOADS;
+    } catch {
+      return OS_DOWNLOADS;
+    }
+  });
   const [latestVersion, setLatestVersion] = useState<string>(() => {
     if (typeof window === "undefined") return "";
     try {
@@ -39,7 +63,7 @@ export function useReleaseDownloads() {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 4000);
 
-        const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases?per_page=5`, {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases?per_page=20`, {
           signal: controller.signal,
           headers: { Accept: "application/vnd.github.v3+json" },
         });
@@ -50,19 +74,23 @@ export function useReleaseDownloads() {
         const releases: GitHubRelease[] = await res.json();
         if (!Array.isArray(releases) || releases.length === 0) return;
 
-        const resolvedVersion = releases.find((r) => !r.draft)?.tag_name || "";
-        if (!resolvedVersion || !isMounted) return;
+        const appRelease = releases
+          .filter((r) => !r.draft && !r.prerelease && APP_TAG.test(r.tag_name))
+          .sort((a, b) => +new Date(b.published_at) - +new Date(a.published_at))[0];
 
-        setLatestVersion(resolvedVersion);
+        if (!appRelease || !isMounted) return;
+
+        setLatestVersion(appRelease.tag_name);
+        setDownloads(withTag(appRelease.tag_name));
         setIsResolved(true);
         try {
-          sessionStorage.setItem(CACHE_KEY, resolvedVersion);
+          sessionStorage.setItem(CACHE_KEY, appRelease.tag_name);
         } catch {
           // ignore
         }
       } catch {
-        // Sin red / rate limit: se mantiene el caché o vacío, los links
-        // de descarga siguen apuntando al último release vía /latest/.
+        // Sin red / rate limit: se mantiene el tag fijo y los links siguen
+        // apuntando a una versión publicada que sí existe.
       }
     }
 
