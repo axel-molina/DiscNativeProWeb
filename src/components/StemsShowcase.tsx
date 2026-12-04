@@ -56,16 +56,16 @@ export default function StemsShowcase() {
         >
           <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-purple-500/10 text-purple-400 border border-purple-500/30 mb-4">
             <AudioWaveform className="w-3.5 h-3.5" />
-            MOTOR DE IA EMBEBIDO — SIN INSTALAR NADA
+            2 Y 4 STEMS INCLUIDOS — SIN DESCARGAS ADICIONALES
           </motion.div>
           <motion.h2 variants={fadeUp} className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white">
             AI Stems: <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-orange-400">
-              Voces e Instrumentales Separados en Tiempo Real
+              Separá Tu Música Sin Internet
             </span>
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-4 text-base sm:text-lg text-zinc-400 leading-relaxed">
-            Un modelo de separación de fuentes por machine learning vive dentro de la app. Cargás un tema y en segundos tenés la pista dividida en stems: silenciá las voces para cantar arriba, aislá la batería para practicar, o creá instrumentales al instante — sin esperar procesamientos eternos ni depender de la nube.
+            Los instaladores oficiales desde v1.5.0 incluyen ambos modelos. Usá Rápido para separar voz e instrumental durante la reproducción, o precalculá tus pistas en Completo para controlar voces, batería, bajo y otros. Todo se procesa en tu equipo, sin subir tu música a la nube.
           </motion.p>
         </motion.div>
 
@@ -85,7 +85,7 @@ export default function StemsShowcase() {
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
             </div>
             <span className="ml-4 text-[10px] font-mono font-bold tracking-widest uppercase text-zinc-500">
-              Deck A — Separación en vivo
+              Modo Completo — 4 stems precalculados
             </span>
           </div>
 
@@ -145,10 +145,10 @@ export default function StemsShowcase() {
               <Zap className="w-5 h-5 text-cyan-400" />
             </div>
             <h4 className="text-base font-black text-white uppercase tracking-tight mb-2">
-              Modo Rápido: Vocal / Instrumental al Instante
+              Modo Rápido: Voz / Instrumental
             </h4>
             <p className="text-xs text-zinc-400 leading-relaxed font-sans">
-              La separación 2-stem corre en streaming adelantada al cursor de reproducción: en ~3 segundos ya tenés la versión instrumental o a capella sonando, ideal para mezclas en vivo sin pausas.
+              El modelo 2-stem trabaja en streaming adelantado al cursor de reproducción. Activá voz o instrumental durante la mezcla; el tiempo de preparación depende de la pista y del equipo.
             </p>
           </motion.div>
 
@@ -157,10 +157,10 @@ export default function StemsShowcase() {
               <AppWindow className="w-5 h-5 text-purple-400" />
             </div>
             <h4 className="text-base font-black text-white uppercase tracking-tight mb-2">
-              Motor ML Embebido, Cero Dependencias
+              Modo Completo: 4 Stems con Precálculo
             </h4>
             <p className="text-xs text-zinc-400 leading-relaxed font-sans">
-              ONNX Runtime va incluido dentro de la aplicación en las 3 plataformas. No instalás Python, ni drivers, ni extensions: la separación de 4 stems (voces, batería, bajo y otros) funciona out of the box.
+              Precalculá cada pista para disponer de voces, batería, bajo y otros. El modelo 4-stem y ONNX Runtime ya vienen en los paquetes oficiales: no necesitás descargar el modelo ni instalar Python.
             </p>
           </motion.div>
 

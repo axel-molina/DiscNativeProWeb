@@ -30,7 +30,7 @@ export default function ComparisonTable() {
     },
     {
       feature: "Sampler Launchpad Integrado",
-      discNative: "8 Pads One-Shot con Control Master VOL",
+      discNative: "8 Pads One-Shot y Loops Sincronizados por Bandeja",
       discNativeHighlight: true,
       commercial: "Solo en licencias Pro",
       webDj: "No disponible",

@@ -23,11 +23,12 @@ export default function SpecsTicker() {
 
   const specs = [
     { label: "VERSIÓN", value: `${latestVersion} Estable`, icon: Code2 },
-    { label: "AI STEMS", value: "Voces / Batería / Bajo / Otros en Tiempo Real", icon: AudioWaveform },
-    { label: "MODO RÁPIDO", value: "Vocal ↔ Instrumental en Segundos", icon: Zap },
+    { label: "AI STEMS", value: "2 y 4 Stems Incluidos · Sin Internet", icon: AudioWaveform },
+    { label: "MODO COMPLETO", value: "Voces / Batería / Bajo / Otros con Precálculo", icon: Zap },
+    { label: "PRECISION WAVES", value: "Ondas Panorámicas · Beat Grid · Fase", icon: AudioWaveform },
     { label: "KEY SHIFT", value: "±6 Semitonos con Key Lock", icon: Music2 },
     { label: "RACK DE EFECTOS", value: "3 Slots FX por Deck (Manual / Instant)", icon: Sliders },
-    { label: "SAMPLER PADS", value: "8 Triggers One-Shot", icon: Layers },
+    { label: "SAMPLER PADS", value: "8 Pads · One-Shot & Loops Sincronizados", icon: Layers },
     { label: "FUENTES UNIFICADAS", value: "Local + USB + YouTube + SoundCloud", icon: Radio },
     { label: "HARDWARE READY", value: "Perfiles DDJ / Denon MC + MIDI USB", icon: Cpu },
     { label: "MAPPINGS", value: "Importa VirtualDJ & Mixxx", icon: Keyboard },

@@ -133,7 +133,7 @@ cmake --build build --config Release --parallel`,
             Obtén <span className="text-acid-500">DiscNativePro</span> Hoy
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-4 text-base sm:text-lg text-zinc-400 leading-relaxed">
-            Descarga binarios precompilados directamente desde las versiones oficiales publicadas en GitHub Releases o compila el código fuente para tu sistema.
+            Descargá los paquetes oficiales de GitHub Releases para macOS, Windows y Linux: desde v1.5.0 incluyen los modelos de 2 y 4 stems para separar música local sin internet. El Modo Completo requiere precalcular cada pista, no descargar otro modelo.
           </motion.p>
 
           {/* Detected OS indicator */}

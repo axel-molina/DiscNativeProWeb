@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import { OS_DOWNLOADS, OSDownloadInfo, OperatingSystem } from "./detectOS";
 
 const GITHUB_REPO = "axel-molina/DiscNativePro";
-const CACHE_KEY = "dnp_latest_version_v4";
-const FALLBACK_TAG = "v1.4.4";
+const FALLBACK_TAG = "v1.5.0";
+const CACHE_KEY = `dnp_latest_version_${FALLBACK_TAG}`;
 const APP_TAG = /^v\d+\.\d+/;
 
 interface GitHubRelease {
@@ -36,27 +36,21 @@ function withTag(tag: string): Record<OperatingSystem, OSDownloadInfo> {
 }
 
 export function useReleaseDownloads() {
-  const [downloads, setDownloads] = useState<Record<OperatingSystem, OSDownloadInfo>>(() => {
-    if (typeof window === "undefined") return OS_DOWNLOADS;
-    try {
-      const cached = sessionStorage.getItem(CACHE_KEY) || "";
-      return APP_TAG.test(cached) ? withTag(cached) : OS_DOWNLOADS;
-    } catch {
-      return OS_DOWNLOADS;
-    }
-  });
-  const [latestVersion, setLatestVersion] = useState<string>(() => {
-    if (typeof window === "undefined") return "";
-    try {
-      return sessionStorage.getItem(CACHE_KEY) || "";
-    } catch {
-      return "";
-    }
-  });
+  const [downloads, setDownloads] = useState<Record<OperatingSystem, OSDownloadInfo>>(OS_DOWNLOADS);
+  const [latestVersion, setLatestVersion] = useState(FALLBACK_TAG);
   const [isResolved, setIsResolved] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
+    try {
+      const cached = sessionStorage.getItem(CACHE_KEY) || "";
+      if (APP_TAG.test(cached)) {
+        setLatestVersion(cached);
+        setDownloads(withTag(cached));
+      }
+    } catch {
+      // Storage may be unavailable in private browsing.
+    }
 
     async function resolveVersion() {
       try {
