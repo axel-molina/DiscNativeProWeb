@@ -75,7 +75,7 @@ export default function FeaturesGrid() {
       points: [
         "Navegación nativa de pendrives USB con árbol de carpetas y carga directa sin copiar",
         "SoundCloud integrado: buscador por artista/título con carátulas HD y BPM analizado",
-        "Descarga y extracción offline de YouTube para guardar pistas locales y pinchar sin conexión",
+        "Descarga de YouTube con guardado instantáneo en Biblioteca → Descargas para pinchar sin conexión",
       ],
       icon: FolderTree,
     },
