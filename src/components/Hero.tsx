@@ -114,7 +114,7 @@ export default function Hero() {
                 </span>
                 <span className="text-zinc-400 text-xs font-mono">Código fuente disponible en GitHub &bull; Sin Telemetría</span>
               </div>
-              DiscNativePro es un proyecto con código fuente disponible en GitHub, construido con el framework JUCE 8. Cuenta con instalador oficial con asistente para Windows (<span className="text-zinc-200 font-mono font-semibold">Setup.exe</span>), binarios universales para macOS, tarball y AppImage para Linux y sistema de auto-actualización silencioso integrado directamente en la app.
+              DiscNativePro es un proyecto con código fuente disponible en GitHub, construido con el framework JUCE 8. Cuenta con instalador oficial con asistente para Windows (<span className="text-zinc-200 font-mono font-semibold">Setup.exe</span>), binarios universales para macOS, tarball y AppImage para Linux y aviso de actualizaciones integrado en la app, sin interrumpir la sesión.
             </div>
           </motion.div>
 

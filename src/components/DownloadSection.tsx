@@ -259,19 +259,19 @@ cmake --build build --config Release --parallel`,
                     <AlertCircle className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
                     <span>
                       {currentPlatform.id === "windows"
-                        ? "El Setup.exe incluye las DLL de ONNX Runtime y se actualiza solo al reiniciar la app. En Microsoft Store las actualizaciones las gestiona la Store."
+                        ? "El Setup.exe incluye las DLL de ONNX Runtime y los modelos de stems. En Microsoft Store las actualizaciones las gestiona la Store."
                         : currentPlatform.id === "linux"
                         ? "Los binarios de v1.4.2 exigen glibc 2.43 (Ubuntu 26.04); desde v1.4.3, glibc ≥ 2.39 (Ubuntu 24.04+). El vídeo de YouTube necesita WebKitGTK y los plugins de GStreamer del sistema."
                         : "Binarios compilados automáticamente para cada versión publicada."}
                     </span>
                   </div>
 
-                  {/* In-App Auto-Updater callout */}
+                  {/* In-App Update Notice callout */}
                   <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 flex items-start gap-2.5 text-xs text-zinc-400">
                     <RefreshCw className="w-4 h-4 text-acid-400 shrink-0 mt-0.5" />
                     <div>
-                      <strong className="text-zinc-200 block font-semibold">Actualizador In-App Integrado</strong>
-                      Una vez instalada la app, no necesitas volver a la web. DiscNativePro detecta automáticamente nuevas versiones de GitHub al iniciar y descarga la actualización con un clic.
+                      <strong className="text-zinc-200 block font-semibold">Aviso de actualización sin interrumpir tu mezcla</strong>
+                      Cuando hay una versión nueva, la app muestra una tarjeta discreta en la esquina inferior derecha con Descargar, Recordar más tarde y el progreso de la descarga. No pausa la reproducción ni bloquea la sesión, y cerrarla no cancela una descarga en curso.
                     </div>
                   </div>
                 </div>

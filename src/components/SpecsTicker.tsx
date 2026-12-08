@@ -36,7 +36,8 @@ export default function SpecsTicker() {
     { label: "WINDOWS", value: "Setup.exe & Microsoft Store (x64)", icon: Download },
     { label: "LINUX APPIMAGE", value: "Un Solo Archivo Ejecutable x64", icon: Layers },
     { label: "TRANSMISIÓN RTMP", value: "ffmpeg Nativo en Linux · SHA-256", icon: Radio },
-    { label: "IN-APP UPDATER", value: "Auto-Update Silencioso", icon: RefreshCw },
+    { label: "PREESCUCHA DDJ-SB2", value: "MIX CUE / MASTER · LED CUE", icon: Sliders },
+    { label: "ACTUALIZACIONES", value: "Aviso sin Interrumpir tu Mezcla", icon: RefreshCw },
     { label: "LATENCIA MOTOR", value: "<3 ms (C++20 & JUCE 8)", icon: Zap },
     { label: "IA SMART MATCH", value: "Multi-Proveedor Contextual", icon: Sparkles },
   ];

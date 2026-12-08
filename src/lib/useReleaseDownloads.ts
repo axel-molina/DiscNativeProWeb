@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { OS_DOWNLOADS, OSDownloadInfo, OperatingSystem } from "./detectOS";
 
 const GITHUB_REPO = "axel-molina/DiscNativePro";
-const FALLBACK_TAG = "v1.5.1";
+const FALLBACK_TAG = "v1.5.2";
 const CACHE_KEY = `dnp_latest_version_${FALLBACK_TAG}`;
 const APP_TAG = /^v\d+\.\d+/;
 

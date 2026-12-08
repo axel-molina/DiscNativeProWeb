@@ -132,14 +132,14 @@ export default function FeaturesGrid() {
     },
     {
       id: "in-app-updater",
-      title: "Actualizador In-App contra GitHub Releases",
+      title: "Aviso de Actualizaciones In-App contra GitHub Releases",
       category: "SISTEMA & ACTUALIZACIONES",
-      badge: "Auto-Update Silencioso",
+      badge: "Sin Interrumpir tu Mezcla",
       accent: "from-amber-500/20 to-transparent",
       borderColor: "border-amber-500/30",
       tagColor: "text-amber-400 bg-amber-500/10 border-amber-500/20",
       description:
-        "Mantén tu software siempre actualizado sin tener que visitar la web periódicamente. DiscNativePro comprueba silenciosamente nuevas versiones en GitHub Releases al iniciar y notifica con un botón UPDATE en la barra superior.",
+        "Cuando hay una versión nueva en GitHub Releases, DiscNativePro muestra una tarjeta discreta en la esquina inferior derecha con Descargar, Recordar más tarde y el progreso de la descarga. No pausa la reproducción, no bloquea la sesión y cerrarla no cancela una descarga en curso.",
       points: [
         "Pestaña 'Versión' en Ajustes para consultar changelogs completos y notas de lanzamiento",
         "Descarga directa del nuevo instalador con barra de progreso integrada dentro de la app",

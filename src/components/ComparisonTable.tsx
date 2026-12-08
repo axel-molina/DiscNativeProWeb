@@ -57,8 +57,8 @@ export default function ComparisonTable() {
       webDj: "900 MB – 1.8 GB (Pestañas Chrome)",
     },
     {
-      feature: "Instalador & Auto-Actualizaciones",
-      discNative: "Setup.exe con Asistente + In-App Auto-Update",
+      feature: "Instalador & Actualizaciones",
+      discNative: "Setup.exe con Asistente + Aviso In-App",
       discNativeHighlight: true,
       commercial: "Instaladores pesados con DRM invasivo",
       webDj: "Sin modo offline nativo",
