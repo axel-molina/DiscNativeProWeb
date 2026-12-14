@@ -22,7 +22,8 @@ import {
   ListMusic,
   Timer,
   Megaphone,
-  Keyboard
+  Keyboard,
+  QrCode
 } from "lucide-react";
 import { staggerContainer, fadeUp, viewportOnce } from "@/lib/animations";
 
@@ -245,6 +246,7 @@ export default function FeaturesGrid() {
       points: [
         "Clic derecho → editar grid al instante, con botón PLAY de audición por preview",
         "Hotcues cuantizados al beatgrid: nunca más un cue fuera de compás",
+        "Magic Cues: preset automático de 8 cues desde la estructura de la pista y Phrase Loop/Jump (SEC/JMP) para saltar entre secciones",
         "Grilla persistente por pista: la corrección se recarga automáticamente con el tema",
       ],
       icon: Timer,
@@ -282,6 +284,23 @@ export default function FeaturesGrid() {
         "Detección de dispositivo por nombre + LED feedback y hotplug MIDI en vivo",
       ],
       icon: Keyboard,
+    },
+    {
+      id: "qr-codedj-requests",
+      title: "Pedidos del Público: QRCodeDj",
+      category: "INTERACCIÓN CON EL PÚBLICO",
+      badge: "Automatizado",
+      accent: "from-cyanDeck-500/20 to-transparent",
+      borderColor: "border-cyanDeck-500/30",
+      tagColor: "text-cyanDeck-400 bg-cyanDeck-500/10 border-cyanDeck-500/20",
+      description:
+        "Tus invitados piden canciones desde la web de QRCodeDj y la app se encarga sola: reclama el pedido, busca el tema en YouTube, descarga el audio y lo deja en Biblioteca → Descargas, en la playlist 'Pedidos QRCodeDj' y en la cola de Automix. Solo se procesan pedidos de eventos activos.",
+      points: [
+        "Reclamo automático con cada estado reportado de vuelta a la web del evento",
+        "Notificación flotante 'Descargando N %' y panel 'Últimos pedidos' con historial",
+        "Configuración en Ajustes → QRCodeDj, con el token del evento guardado en el llavero del sistema",
+      ],
+      icon: QrCode,
     },
     {
       id: "ui-usability",
