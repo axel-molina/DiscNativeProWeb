@@ -319,6 +319,40 @@ export default function FeaturesGrid() {
       ],
       icon: Palette,
     },
+    {
+      id: "magic-cues-v2",
+      title: "Magic Cues v2: 8 Cues por Sección",
+      category: "PREPARACIÓN DE SETS",
+      badge: "Ajuste al Compás",
+      accent: "from-acid-500/20 to-transparent",
+      borderColor: "border-acid-500/30",
+      tagColor: "text-acid-400 bg-acid-500/10 border-acid-500/20",
+      description:
+        "Un solo botón analiza la estructura del tema y reparte los 8 pads de hot cue del deck: intro, primer vocal, buildup hacia el drop, coro, puente, outro y punto de mix out. Cada cue cae sobre el compás más cercano usando el BPM detectado.",
+      points: [
+        "Orden fijo de pads: Intro, primer vocal, Buildup→Drop, Drop→Coro, Puente, Outro, Mix Out y últimas 8 barras",
+        "Cues repetidos descartados, y la intro en 0:00 deja el pad libre en vez de un cue invisible",
+        "Se activa por deck con el botón MAG y se configura en Ajustes → General",
+      ],
+      icon: Sparkles,
+    },
+    {
+      id: "sync-continuo",
+      title: "SYNC Continuo con Indicador",
+      category: "MEZCLA & SINCRONÍA",
+      badge: "Enganche Visible",
+      accent: "from-cyanDeck-500/20 to-transparent",
+      borderColor: "border-cyanDeck-500/30",
+      tagColor: "text-cyanDeck-400 bg-cyanDeck-500/10 border-cyanDeck-500/20",
+      description:
+        "El enganche de tempo ya no es un instante invisible: la bandeja esclava queda pintada en azul mientras siga sincronizada con la otra, y el botón avisa en ámbar cuando el sync no se puede aplicar.",
+      points: [
+        "Indicador permanente en la bandeja esclava; la master es la referencia y no se pinta enganchada",
+        "Se suelta con el propio botón, al cargar otra pista, al tocar el fader de pitch o con TEMPO BLEND",
+        "Ámbar de 0,8 s solo cuando el sync no es aplicable: otra bandeja sin cargar o BPM inválido",
+      ],
+      icon: RefreshCw,
+    },
   ];
 
   return (
